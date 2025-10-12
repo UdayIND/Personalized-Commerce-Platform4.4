@@ -41,7 +41,7 @@
         "@opentelemetry/exporter-trace-otlp-http": "^0.200.0",
         "@opentelemetry/resources": "^2.0.0",
         "@opentelemetry/sdk-logs": "^0.200.0",
-        "@opentelemetry/sdk-node": "^0.200.0",
+        "@opentelemetry/sdk-node": "^0.206.0",
         "javascript-stringify": "^2.1.0"
     },
     "devDependencies": {
