@@ -91,7 +91,7 @@
         "@types/gulp": "^4.0.17",
         "@types/mime-types": "^2.1.4",
         "@types/ms": "^0.7.34",
-        "@types/node": "^18.19.23",
+        "@types/node": "^24.7.2",
         "@types/progress": "^2.0.7",
         "@types/prompts": "^2.4.9",
         "@types/semver": "^7.5.8",
