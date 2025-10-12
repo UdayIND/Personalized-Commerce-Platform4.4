@@ -22,10 +22,10 @@
         "access": "public"
     },
     "peerDependencies": {
-        "@sentry/node": "^7.106.1"
+        "@sentry/node": "^10.19.0"
     },
     "devDependencies": {
-        "@sentry/node": "^7.106.1",
+        "@sentry/node": "^10.19.0",
         "@vendure/common": "3.4.4",
         "@vendure/core": "3.4.4"
     }
