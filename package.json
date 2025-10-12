@@ -48,7 +48,7 @@
     "@graphql-codegen/fragment-matcher": "5.1.0",
     "@graphql-codegen/typed-document-node": "^5.0.14",
     "@graphql-codegen/typescript": "4.1.4",
-    "@graphql-codegen/typescript-operations": "4.5.0",
+    "@graphql-codegen/typescript-operations": "5.0.2",
     "@graphql-tools/schema": "^10.0.18",
     "@swc/core": "^1.4.6",
     "@types/klaw-sync": "^6.0.5",
