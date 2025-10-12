@@ -135,8 +135,13 @@ export async function generateMigration(
         sqlInMemory.upQueries.forEach(upQuery => {
             upSqls.push(
                 '        await queryRunner.query("' +
-                    upQuery.query.replace(new RegExp('"', 'g'), '\\"') +
-                    '", ' +
+                    upQuery.query
+                        .replace(/\\/g, '\\\\')  // Escape backslashes first
+                        .replace(/"/g, '\\"')      // Escape double quotes
+                        .replace(/\n/g, '\\n')     // Escape newlines
+                        .replace(/\r/g, '\\r')     // Escape carriage returns
+                        .replace(/\t/g, '\\t')     // Escape tabs
+                    + '", ' +
                     JSON.stringify(upQuery.parameters) +
                     ');',
             );
@@ -144,8 +149,13 @@ export async function generateMigration(
         sqlInMemory.downQueries.forEach(downQuery => {
             downSqls.push(
                 '        await queryRunner.query("' +
-                    downQuery.query.replace(new RegExp('"', 'g'), '\\"') +
-                    '", ' +
+                    downQuery.query
+                        .replace(/\\/g, '\\\\')  // Escape backslashes first
+                        .replace(/"/g, '\\"')      // Escape double quotes
+                        .replace(/\n/g, '\\n')     // Escape newlines
+                        .replace(/\r/g, '\\r')     // Escape carriage returns
+                        .replace(/\t/g, '\\t')     // Escape tabs
+                    + '", ' +
                     JSON.stringify(downQuery.parameters) +
                     ');',
             );
@@ -154,8 +164,14 @@ export async function generateMigration(
         sqlInMemory.upQueries.forEach(upQuery => {
             upSqls.push(
                 '        await queryRunner.query(`' +
-                    upQuery.query.replace(new RegExp('`', 'g'), '\\`') +
-                    '`, ' +
+                    upQuery.query
+                        .replace(/\\/g, '\\\\')  // Escape backslashes first
+                        .replace(/`/g, '\\`')      // Escape backticks
+                        .replace(/\$/g, '\\$')      // Escape dollar signs
+                        .replace(/\n/g, '\\n')     // Escape newlines
+                        .replace(/\r/g, '\\r')     // Escape carriage returns
+                        .replace(/\t/g, '\\t')     // Escape tabs
+                    + '`, ' +
                     JSON.stringify(upQuery.parameters) +
                     ');',
             );
@@ -163,8 +179,14 @@ export async function generateMigration(
         sqlInMemory.downQueries.forEach(downQuery => {
             downSqls.push(
                 '        await queryRunner.query(`' +
-                    downQuery.query.replace(new RegExp('`', 'g'), '\\`') +
-                    '`, ' +
+                    downQuery.query
+                        .replace(/\\/g, '\\\\')  // Escape backslashes first
+                        .replace(/`/g, '\\`')      // Escape backticks
+                        .replace(/\$/g, '\\$')      // Escape dollar signs
+                        .replace(/\n/g, '\\n')     // Escape newlines
+                        .replace(/\r/g, '\\r')     // Escape carriage returns
+                        .replace(/\t/g, '\\t')     // Escape tabs
+                    + '`, ' +
                     JSON.stringify(downQuery.parameters) +
                     ');',
             );

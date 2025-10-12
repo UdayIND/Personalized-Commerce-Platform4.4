@@ -12,9 +12,9 @@
 
 import { INestApplication } from '@nestjs/common';
 import { bootstrapWorker } from '@vendure/core';
-import { config } from '../packages/dev-server/dev-config';
+import { devConfig as config } from '../packages/dev-server/dev-config';
 import { populate } from '@vendure/testing';
-import { initialData } from '../packages/dev-server/src/initial-data';
+import { initialData } from '../packages/core/mock-data/data-sources/initial-data';
 import { SimpleGraphQLClient } from '@vendure/testing';
 import { LanguageCode } from '@vendure/common/lib/generated-types';
 

@@ -427,7 +427,26 @@ describe('Import resolver', () => {
             // Set up minimal static file server
             staticServer = http
                 .createServer((req, res) => {
-                    const filePath = path.join(__dirname, 'fixtures/assets', req?.url ?? '');
+                    // Validate and sanitize the URL to prevent path traversal attacks
+                    const requestedUrl = req?.url ?? '';
+                    if (!requestedUrl || requestedUrl.includes('..') || requestedUrl.includes('//')) {
+                        res.writeHead(400);
+                        res.end('Invalid path');
+                        return;
+                    }
+                    
+                    // Ensure the path is within the allowed directory
+                    const safePath = path.normalize(requestedUrl).replace(/^(\.\.[\/\\])+/, '');
+                    const filePath = path.join(__dirname, 'fixtures/assets', safePath);
+                    
+                    // Double-check that the resolved path is still within the fixtures directory
+                    const fixturesDir = path.join(__dirname, 'fixtures/assets');
+                    if (!filePath.startsWith(fixturesDir)) {
+                        res.writeHead(403);
+                        res.end('Access denied');
+                        return;
+                    }
+                    
                     fs.readFile(filePath, (err, data) => {
                         if (err) {
                             res.writeHead(404);

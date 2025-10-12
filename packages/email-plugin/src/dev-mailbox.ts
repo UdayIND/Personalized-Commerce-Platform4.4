@@ -3,6 +3,7 @@ import { Channel, RequestContext } from '@vendure/core';
 import { Request, Router } from 'express';
 import fs from 'fs-extra';
 import path from 'path';
+import rateLimit from 'express-rate-limit';
 
 import { EmailEventHandler } from './handler/event-handler';
 import { EmailPluginDevModeOptions, EventWithContext } from './types';
@@ -19,15 +20,25 @@ export class DevMailbox {
     serve(options: EmailPluginDevModeOptions): Router {
         const { outputPath, handlers } = options;
         const server = Router();
+        
+        // Create rate limiter for API endpoints
+        const apiLimiter = rateLimit({
+            windowMs: 15 * 60 * 1000, // 15 minutes
+            max: 100, // limit each IP to 100 requests per windowMs
+            message: 'Too many requests from this IP, please try again later.',
+            standardHeaders: true,
+            legacyHeaders: false,
+        });
+        
         server.get('/', (req, res) => {
             res.sendFile('dev-mailbox.html', { root: path.join(__dirname, '../..') });
         });
-        server.get('/list', async (req, res) => {
+        server.get('/list', apiLimiter, async (req, res) => {
             const list = await fs.readdir(outputPath);
             const contents = await this.getEmailList(outputPath);
             res.send(contents);
         });
-        server.get('/types', async (req, res) => {
+        server.get('/types', apiLimiter, async (req, res) => {
             res.send(handlers.map(h => h.type));
         });
         server.get('/generate/:type/:languageCode', async (req, res) => {

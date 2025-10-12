@@ -555,7 +555,8 @@ export class TrieAutocompleteService {
         this.clearExpiredCache();
         
         const now = Date.now();
-        const oldestTimestamp = Math.min(...Array.from(this.cacheTimestamps.values()));
+        const timestamps = Array.from(this.cacheTimestamps.values());
+        const oldestTimestamp = timestamps.length > 0 ? Math.min(...timestamps) : now;
         
         return {
             size: this.searchCache.size,

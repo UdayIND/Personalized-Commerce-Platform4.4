@@ -242,12 +242,19 @@ async function generateSources(
     const assetPath = (fileName: string) => path.join(__dirname, '../assets', fileName);
 
     /**
-     * Helper to escape single quotes only. Used when generating the config file since e.g. passwords
-     * might use special chars (`< > ' "` etc) which Handlebars would be default convert to HTML entities.
-     * Instead, we disable escaping and use this custom helper to escape only the single quote character.
+     * Helper to properly escape strings for JavaScript/TypeScript code generation.
+     * Escapes quotes, backslashes, and other potentially dangerous characters.
      */
     Handlebars.registerHelper('escapeSingle', (aString: unknown) => {
-        return typeof aString === 'string' ? aString.replace(/'/g, "\\'") : aString;
+        if (typeof aString !== 'string') return aString;
+        
+        return aString
+            .replace(/\\/g, '\\\\')  // Escape backslashes first
+            .replace(/'/g, "\\'")    // Escape single quotes
+            .replace(/"/g, '\\"')   // Escape double quotes
+            .replace(/\n/g, '\\n')  // Escape newlines
+            .replace(/\r/g, '\\r')  // Escape carriage returns
+            .replace(/\t/g, '\\t'); // Escape tabs
     });
 
     const templateContext = {

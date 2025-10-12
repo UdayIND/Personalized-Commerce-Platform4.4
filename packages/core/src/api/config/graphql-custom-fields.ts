@@ -757,8 +757,13 @@ function getDeprecationDirective(field: CustomFieldConfig): string {
     }
 
     if (typeof field.deprecated === 'string') {
-        // Escape quotes in the deprecation reason
-        const escapedReason = field.deprecated.replace(/"/g, '\\"');
+        // Properly escape the deprecation reason for GraphQL
+        const escapedReason = field.deprecated
+            .replace(/\\/g, '\\\\')  // Escape backslashes first
+            .replace(/"/g, '\\"')    // Escape double quotes
+            .replace(/\n/g, '\\n')   // Escape newlines
+            .replace(/\r/g, '\\r')  // Escape carriage returns
+            .replace(/\t/g, '\\t'); // Escape tabs
         return `@deprecated(reason: "${escapedReason}")`;
     }
 

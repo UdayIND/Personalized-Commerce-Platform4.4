@@ -111,7 +111,7 @@ export function ImageDialog({ editor, isOpen, onClose }: Readonly<ImageDialogPro
                             {previewUrl ? (
                                 <img
                                     src={previewUrl}
-                                    alt={alt || 'Preview'}
+                                    alt={alt ? alt.replace(/[<>]/g, '') : 'Preview'}
                                     className="max-w-[200px] max-h-[200px] object-contain border rounded"
                                 />
                             ) : (

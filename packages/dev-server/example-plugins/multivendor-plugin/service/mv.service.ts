@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { CreateAdministratorInput, Permission } from '@vendure/common/lib/generated-types';
 import { normalizeString } from '@vendure/common/lib/normalize-string';
+import { randomBytes } from 'crypto';
 import {
     AdministratorService,
     Channel,
@@ -115,8 +116,8 @@ export class MultivendorService {
             customFields: {
                 // This simulates a connection to a payment provider,
                 // which would supply the connected account ID.
-                // In this case we just use a pseudo-random string
-                connectedAccountId: Math.random().toString(30).substring(3),
+                // Use cryptographically secure random bytes
+                connectedAccountId: randomBytes(16).toString('hex'),
             },
         });
         const channel = await this.channelService.create(ctx, {

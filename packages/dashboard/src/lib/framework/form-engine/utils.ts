@@ -94,6 +94,11 @@ export function removeEmptyIdFields<T extends Record<string, any>>(values: T, fi
             }
         } else if (typeof obj === 'object' && obj !== null) {
             for (const field of fieldDefs) {
+                // Check if the property exists on the object itself (not inherited)
+                if (!Object.prototype.hasOwnProperty.call(obj, field.name)) {
+                    continue;
+                }
+                
                 // Remove empty string ID fields at this level
                 if (field.type === 'ID' && typeof obj[field.name] === 'string' && obj[field.name] === '') {
                     delete obj[field.name];
