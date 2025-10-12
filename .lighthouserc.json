@@ -1,0 +1,20 @@
+{
+  "ci": {
+    "collect": {
+      "staticDistDir": ".",
+      "url": [
+        "https://your-demo.example.com/",
+        "https://your-demo.example.com/collections"
+      ]
+    },
+    "assert": {
+      "assertions": {
+        "categories:performance": ["warn", {"minScore": 0.8}],
+        "metrics/first-contentful-paint": ["warn", {"maxNumericValue": 2500}],
+        "metrics/largest-contentful-paint": ["error", {"maxNumericValue": 2500}],
+        "metrics/cumulative-layout-shift": ["error", {"maxNumericValue": 0.1}]
+      }
+    }
+  }
+}
+
