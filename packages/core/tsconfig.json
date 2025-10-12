@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "declaration": true,
+    "removeComments": true,
+    "strict": false,
+    "strictPropertyInitialization": false,
+    "sourceMap": true,
+    "allowJs": true,
+    "noImplicitAny": false
+  }
+}

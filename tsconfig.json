@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "noLib": false,
+    "skipLibCheck": true,
+    "lib": ["es2019", "esnext.asynciterable"],
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "target": "es2017",
+    "strict": false,
+    "strictPropertyInitialization": false,
+    "sourceMap": false,
+    "newLine": "LF",
+    "resolveJsonModule": true,
+    "allowJs": true,
+    "noImplicitAny": false
+  },
+  "exclude": [
+    "node_modules",
+    "dist",
+    "docs",
+    "e2e-common",
+    "packages/admin-ui",
+    "packages/dashboard",
+    "packages/*/e2e",
+    "packages/*/dist",
+    "**/node_modules",
+    "**/dist"
+  ]
+}
