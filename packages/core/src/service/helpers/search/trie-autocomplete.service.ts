@@ -47,6 +47,12 @@ export class TrieAutocompleteService {
     private readonly MAX_SUGGESTIONS = 10;
     private readonly MIN_PREFIX_LENGTH = 2;
     private readonly FUZZY_DISTANCE_THRESHOLD = 2;
+    
+    // Performance optimizations
+    private readonly CACHE_SIZE = 1000;
+    private searchCache: Map<string, any> = new Map();
+    private readonly CACHE_TTL = 5 * 60 * 1000; // 5 minutes
+    private cacheTimestamps: Map<string, number> = new Map();
 
     /**
      * @description
@@ -489,6 +495,72 @@ export class TrieAutocompleteService {
             totalTerms,
             totalProducts: uniqueProducts.size,
             averageBranchingFactor: totalNodes > 0 ? totalChildren / totalNodes : 0,
+        };
+    }
+
+    /**
+     * @description
+     * Check if cache entry is valid (not expired).
+     */
+    private isCacheValid(cacheKey: string): boolean {
+        const timestamp = this.cacheTimestamps.get(cacheKey);
+        if (!timestamp) return false;
+        
+        const now = Date.now();
+        return (now - timestamp) < this.CACHE_TTL;
+    }
+
+    /**
+     * @description
+     * Cache search results with timestamp.
+     */
+    private cacheResults(cacheKey: string, results: any[]): void {
+        // Implement LRU cache eviction if cache is full
+        if (this.searchCache.size >= this.CACHE_SIZE) {
+            const oldestKey = this.cacheTimestamps.entries()
+                .reduce((oldest, [key, time]) => 
+                    time < this.cacheTimestamps.get(oldest) ? key : oldest
+                );
+            this.searchCache.delete(oldestKey);
+            this.cacheTimestamps.delete(oldestKey);
+        }
+
+        this.searchCache.set(cacheKey, results);
+        this.cacheTimestamps.set(cacheKey, Date.now());
+    }
+
+    /**
+     * @description
+     * Clear expired cache entries.
+     */
+    private clearExpiredCache(): void {
+        const now = Date.now();
+        for (const [key, timestamp] of this.cacheTimestamps.entries()) {
+            if ((now - timestamp) >= this.CACHE_TTL) {
+                this.searchCache.delete(key);
+                this.cacheTimestamps.delete(key);
+            }
+        }
+    }
+
+    /**
+     * @description
+     * Get cache statistics for monitoring.
+     */
+    getCacheStatistics(): {
+        size: number;
+        hitRate: number;
+        oldestEntry: number;
+    } {
+        this.clearExpiredCache();
+        
+        const now = Date.now();
+        const oldestTimestamp = Math.min(...Array.from(this.cacheTimestamps.values()));
+        
+        return {
+            size: this.searchCache.size,
+            hitRate: 0, // Would need to track hits/misses for accurate rate
+            oldestEntry: now - oldestTimestamp,
         };
     }
 }
