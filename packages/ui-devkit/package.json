@@ -39,7 +39,7 @@
         "@angular-devkit/build-angular": "^19.2.5",
         "@angular/cli": "^19.2.5",
         "@angular/compiler": "^19.2.4",
-        "@angular/compiler-cli": "^19.2.4",
+        "@angular/compiler-cli": "^20.3.4",
         "@vendure/admin-ui": "3.4.4",
         "@vendure/common": "3.4.4",
         "chalk": "^4.1.0",
