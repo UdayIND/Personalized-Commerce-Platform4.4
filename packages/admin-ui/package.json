@@ -41,7 +41,7 @@
         "@angular/language-service": "^19.2.4",
         "@angular/platform-browser": "^19.2.4",
         "@angular/platform-browser-dynamic": "^19.2.4",
-        "@angular/router": "^19.2.4",
+        "@angular/router": "^20.3.4",
         "@apollo/client": "^3.9.6",
         "@biesbjerg/ngx-translate-extract-marker": "^1.0.0",
         "@cds/core": "^6.15.1",
