@@ -57,7 +57,7 @@
         "localtunnel": "2.0.2",
         "nock": "^13.1.4",
         "rimraf": "^5.0.5",
-        "stripe": "^13.3.0",
+        "stripe": "^19.1.0",
         "typescript": "5.8.2"
     }
 }
