@@ -50,18 +50,72 @@ A cutting-edge e-commerce platform built with advanced performance optimization 
 
 ## 🚀 Quick Start
 
+### Prerequisites
+- **Node.js** 18+ and **pnpm** (recommended) or npm
+- **Docker** and **Docker Compose** for database services
+- **Git** for version control
+
+### 3-Command Setup
+
 ```bash
-# 1. Clone the repository
+# 1. Clone and enter the repository
 git clone https://github.com/UdayIND/Personalized-Commerce-Platform4.4.git
 cd Personalized-Commerce-Platform4.4
 
-# 2. Install dependencies and start services
+# 2. One-command development setup
 ./scripts/dev.sh
 
-# 3. Access the application
-# Dashboard: http://localhost:3000
-# API: http://localhost:3001
+# 3. Access your applications
+# 🎯 Dashboard: http://localhost:3000
+# 🔌 API: http://localhost:3001
+# 📊 GraphQL Playground: http://localhost:3001/graphql
 ```
+
+### What the setup script does:
+- 🐳 Starts PostgreSQL and Redis containers
+- 📦 Installs all dependencies with pnpm
+- 🔨 Builds core packages
+- 🗄️ Runs database migrations
+- 🌱 Seeds database with realistic sample data (200 products, 50 customers)
+- 🚀 Starts the development server
+
+### Alternative Manual Setup
+
+If you prefer manual setup or encounter issues:
+
+```bash
+# Start services
+docker compose up -d
+
+# Install dependencies
+pnpm install
+
+# Build core packages
+pnpm run build:core-common
+
+# Run migrations (if available)
+pnpm run db:migrate
+
+# Seed database
+pnpm run seed
+
+# Start development server
+pnpm run dev
+```
+
+### Environment Configuration
+
+Copy the example environment file and customize as needed:
+
+```bash
+cp .env.example .env
+```
+
+Key environment variables:
+- `DATABASE_URL`: PostgreSQL connection string
+- `REDIS_URL`: Redis connection string  
+- `JWT_SECRET`: Authentication secret key
+- `STRIPE_*`: Payment gateway configuration
 
 ### Database Setup
 Configure your database in `packages/dev-server/dev-config.ts`:
